@@ -32,6 +32,9 @@ Then visit `http://localhost:8000`.
 
 Most updates only require editing `index.html`:
 
+- When refreshing Scholar metrics, also compare the complete profile with the
+  homepage bibliography. Match arXiv/DOI identifiers as well as titles to avoid
+  duplicating revised papers. Verify new entries against the primary paper.
 - Add recent highlights in the `news-section` / `news-strip` section.
 - Add or revise research areas in the `research` section.
 - List model releases and official resources in the `industry` section. Use
@@ -72,9 +75,26 @@ Place new paper preview images under `images/papers/` and reference them with re
   search/reset, preview focus, and mobile navigation. Citation figures were
   refreshed against Google Scholar on 20 November 2026.
 
+## Content Update - 29 November 2026
+
+- Refreshed the Scholar snapshot to 530 citations, h-index 12, i10-index 13,
+  and 131 citations for Golden Noise. The English and Chinese profile pages
+  returned matching metrics and 29 profile entries.
+- Added Qwen-Image-HD as the first publication, a selected paper, and the newest
+  highlight. The homepage now contains 29 curated entries, including 10 selected
+  works; the papers/reports metric is the exact curated entry count, not a count
+  of accepted papers or first-author papers.
+- Kept existing titles, authorship credits, and acceptance/under-review statuses.
+  Scholar's older Flash title refers to the existing arXiv identifier, so no
+  duplicate was added. The older SE-Protonet profile entry was not treated as a
+  newly published work.
+- Checked the updated metrics, new article, search/category behavior, preview
+  dialog, and mobile navigation with Playwright/Chrome. Existing 28 publication
+  entries matched the previous revision; layouts checked at 1440, 390, and 320px.
+
 ## Content Verification
 
-Citation snapshot updated: 20 November 2026. The public Google Scholar profile
+Citation snapshot updated: 29 November 2026. The public Google Scholar profile
 was fetched directly from both its Chinese and English interfaces; both returned
 the same metrics. Publication titles and author lists were last cross-checked
 against arXiv and ACL Anthology on 9 November 2026. Existing model release
@@ -83,10 +103,15 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
 20 November 2026 and added to the selected papers and recent highlights.
 
 - [Google Scholar](https://scholar.google.com/citations?user=u6TjscAAAAAJ&hl=en&pagesize=100):
-  481 total citations, h-index 11, i10-index 13, and 124 citations for Golden Noise.
-  The full profile contains 28 entries, including preprints and technical reports;
+  530 total citations, h-index 12, i10-index 13, and 131 citations for Golden Noise.
+  The full profile contains 29 entries, including preprints and technical reports;
   this is not a count of first-author or accepted conference papers. The homepage
-  now contains 28 curated entries and the conservative 25+ papers/reports label.
+  now contains 29 curated entries, also reflected in the papers/reports metric.
+- [Qwen-Image-HD](https://arxiv.org/abs/2611.32736): submitted 24 November 2026;
+  title, author order, and summary checked against the arXiv abstract and PDF on
+  29 November 2026. Zikai Zhou is fourth author; the displayed author list uses
+  the first eight names followed by et al. Listed as an arXiv preprint. The
+  preview is the official PDF first page, rendered locally with Poppler.
 - [DA-DMD](https://arxiv.org/abs/2611.11898): submitted 9 November 2026;
   title and all seven authors verified from arXiv and the PDF. Zikai Zhou is
   first author, with no equal-contribution marker. Listed as an arXiv preprint,
