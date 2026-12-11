@@ -92,9 +92,28 @@ Place new paper preview images under `images/papers/` and reference them with re
   dialog, and mobile navigation with Playwright/Chrome. Existing 28 publication
   entries matched the previous revision; layouts checked at 1440, 390, and 320px.
 
+## Content Update - 11 December 2026
+
+- Refreshed the Scholar snapshot to 560 citations, h-index 12, i10-index 13,
+  and 138 citations for Golden Noise. The English and Chinese profile pages
+  returned matching metrics and 29 entries.
+- Added Qwen-SVG to the project gallery and recent highlights with an explicit
+  Contributor credit, as specified by the author. Project descriptions and
+  resource links follow the official Qwen-SVG repository and blog. It is a
+  project contribution, not an additional authored publication; the curated
+  bibliography and papers/reports metric remain at 29.
+- Used a static frame of the official Qwen-SVG README banner, resized without
+  cropping and compressed to WebP. The source animation remains available on
+  the linked official project page.
+- Updated the citation snapshot date, footer date, and sitemap together.
+- Validated with Playwright/Chrome at 1440, 768, 390, and 320px: no horizontal
+  overflow, missing images, or runtime errors. Checked the Contributor label,
+  project links, updated citation figures, and publication filtering. Existing
+  publication entries are unchanged apart from Golden Noise's citation count.
+
 ## Content Verification
 
-Citation snapshot updated: 29 November 2026. The public Google Scholar profile
+Citation snapshot updated: 11 December 2026. The public Google Scholar profile
 was fetched directly from both its Chinese and English interfaces; both returned
 the same metrics. Publication titles and author lists were last cross-checked
 against arXiv and ACL Anthology on 9 November 2026. Existing model release
@@ -103,10 +122,15 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
 20 November 2026 and added to the selected papers and recent highlights.
 
 - [Google Scholar](https://scholar.google.com/citations?user=u6TjscAAAAAJ&hl=en&pagesize=100):
-  530 total citations, h-index 12, i10-index 13, and 131 citations for Golden Noise.
+  560 total citations, h-index 12, i10-index 13, and 138 citations for Golden Noise.
   The full profile contains 29 entries, including preprints and technical reports;
   this is not a count of first-author or accepted conference papers. The homepage
   now contains 29 curated entries, also reflected in the papers/reports metric.
+- [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) and its
+  [official blog](https://qwen.ai/blog?id=qwen-svg): description and resource
+  links verified on 11 December 2026. Zikai Zhou is credited as Contributor
+  at his request. The project is not added to the authored publication list,
+  and no model-weight availability is inferred from its announcement.
 - [Qwen-Image-HD](https://arxiv.org/abs/2611.32736): submitted 24 November 2026;
   title, author order, and summary checked against the arXiv abstract and PDF on
   29 November 2026. Zikai Zhou is fourth author; the displayed author list uses
@@ -158,6 +182,7 @@ or generated, and their original artwork is preserved.
 
 | Cover | Official source | Original image |
 | --- | --- | --- |
+| `qwen-svg-banner.webp` | [Qwen-SVG Blog](https://qwen.ai/blog?id=qwen-svg) | Static midpoint frame of the official English `Qwen-SVG-Banner-Loop_EN.webp` in the [Qwen-SVG README](https://github.com/QwenLM/Qwen-SVG#readme), resized to 1200 × 675 without cropping |
 | `qwen-21-blog.webp` | [Qwen Image 2.1 Blog](https://qwen.ai/blog?id=qwen-image-2.1), also [published by Alibaba Cloud](https://www.alibabacloud.com/blog/qwen-image-2-1-compact-efficient-and-unified-image-creation_603586) | [Release banner](https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image2.1/banner_en.png) |
 | `qwen-30-blog.webp` | [Qwen Image 3.0 Blog](https://qwen.ai/blog?id=qwen-image-3.0), also [published by Alibaba Cloud](https://www.alibabacloud.com/blog/qwen-image-3-0-rich-content-authentic-details-deep-knowledge_603385) | [Release banner](https://yqintl.alicdn.com/a1f75ad93428d26aab1b1eecb1f328c26191a05b.png) |
 | `qwen-20-blog.webp` | [Qwen Image 2.0 Blog](https://qwen.ai/blog?id=qwen-image-2.0), also [published by Alibaba Cloud](https://www.alibabacloud.com/blog/qwen-image-2-0-professional-infographics-exquisite-photorealism_602880) | [Release banner](https://yqintl.alicdn.com/2893b60c7304fe38b7082af8f9b89b1ac9d14447.png) |
