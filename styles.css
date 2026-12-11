@@ -157,6 +157,10 @@ h1 { color: var(--ink); font: 400 84px/1 "Newsreader", Georgia, serif; margin-bo
 .pub-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: 10px; color: var(--muted); margin-bottom: 8px; }
 .pub-meta span:first-child { font-weight: 600; color: var(--accent); }
 .pub-meta span + span::before { content: "/"; margin-right: 12px; color: #b0b8ae; }
+.pub-meta .paper-citation a { color: var(--accent); text-decoration: underline; text-decoration-color: #c8d8cb; text-underline-offset: 2px; }
+.pub-meta .paper-citation a:hover { text-decoration-color: currentColor; }
+.pub-meta .paper-citation.is-unavailable { font-weight: 400; color: var(--muted); }
+.citation-update-note { font-size: 10px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
 .publication h3 { font-size: 18px; line-height: 1.5; margin-bottom: 8px; max-width: 850px; }
 .publication h3 a:hover { text-decoration: underline; }
 .publication .authors { font-size: 12px; line-height: 1.8; color: var(--muted); margin-bottom: 7px; }

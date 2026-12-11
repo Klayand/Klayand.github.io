@@ -1,0 +1,65 @@
+name: Refresh metrics and publish homepage
+
+on:
+  push:
+    branches: [source]
+  schedule:
+    # 09:17 Asia/Shanghai. GitHub may queue scheduled runs during busy periods.
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: Refresh all sources even when the last success is recent
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homepage-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-metrics.txt
+      - run: pip install -r requirements-metrics.txt
+      - name: Verify parsing and failure recovery
+        run: python -m unittest discover -s tests -v
+      - name: Refresh public metrics and build static pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FORCE_REFRESH: ${{ inputs.force_refresh || false }}
+        run: |
+          if [ "$FORCE_REFRESH" = "true" ]; then
+            python scripts/update_metrics.py --force
+          else
+            python scripts/update_metrics.py
+          fi
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/source'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish homepage
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

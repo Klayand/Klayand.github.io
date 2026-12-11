@@ -2,7 +2,7 @@
 
 Source code for [Klayand.github.io](https://klayand.github.io/), the personal academic homepage of Zikai Zhou.
 
-The site is a lightweight static page for research updates, selected publications, experience, service, and profile links. It is intentionally dependency-free so GitHub Pages can serve it directly.
+The site is a lightweight static page for research updates, selected publications, experience, service, and profile links. The published site has no runtime dependencies. A small Python build step refreshes public metrics before GitHub Pages serves the static files.
 
 ## Repository Structure
 
@@ -11,6 +11,11 @@ The site is a lightweight static page for research updates, selected publication
 - `main.js` handles publication filters/search, mobile navigation, active-section
   links, and the accessible paper-preview dialog. No build step is required.
 - `images/` stores the profile image, favicons, web manifest, and paper preview images.
+- `data/metrics-config.json` maps repositories, model IDs, and stable Scholar article IDs.
+- `data/metrics.json` is the checked-in fallback snapshot; the deployed copy contains the latest successful values.
+- `scripts/update_metrics.py` refreshes public metrics and builds `_site/`.
+- `.github/workflows/pages.yml` refreshes and publishes daily and on source updates.
+- `tests/test_metrics.py` covers parsing, matching, pagination, and failure recovery.
 - `images/fonts/` self-hosts DM Sans and Newsreader with their SIL Open Font
   Licenses. `images/icons/` contains Lucide SVGs and its ISC license. The site
   does not request third-party fonts or scripts at runtime.
@@ -20,21 +25,36 @@ The site is a lightweight static page for research updates, selected publication
 
 ## Local Preview
 
-Open `index.html` directly in a browser, or serve the folder locally:
+To preview the generated site with the checked-in snapshot:
 
 ```bash
-python3 -m http.server 8000
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-metrics.txt
+.venv/bin/python scripts/update_metrics.py --offline
+python3 -m http.server 8766 --bind 127.0.0.1 --directory _site
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://127.0.0.1:8766/`. Omit `--offline` to reuse the latest
+published snapshot and refresh sources whose last success was at least 23 hours
+ago. Use `--force` to refresh all sources immediately. No API key is required.
+The workflow's built-in GitHub token raises the GitHub API rate limit.
+
+Validation:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/update_metrics.py --offline
+git diff --check
+```
 
 ## Updating Content
 
 Most updates only require editing `index.html`:
 
-- When refreshing Scholar metrics, also compare the complete profile with the
-  homepage bibliography. Match arXiv/DOI identifiers as well as titles to avoid
-  duplicating revised papers. Verify new entries against the primary paper.
+- Citation metrics refresh automatically. When adding papers, verify titles,
+  authors, and arXiv/DOI identifiers against the primary paper, then add a
+  `data-paper-id` and its stable Scholar ID to `data/metrics-config.json`.
+  Never infer acceptance, authorship, or publication additions from citation data.
 - Add recent highlights in the `news-section` / `news-strip` section.
 - Add or revise research areas in the `research` section.
 - List model releases and official resources in the `industry` section. Use
@@ -106,6 +126,10 @@ Place new paper preview images under `images/papers/` and reference them with re
   cropping and compressed to WebP. The source animation remains available on
   the linked official project page.
 - Updated the citation snapshot date, footer date, and sitemap together.
+- Added daily automatic refresh for project metrics and the Scholar profile,
+  plus source-linked citation counts for 28 matched publications. The one
+  unmatched work is labeled unavailable. Verified failure retention, title
+  changes, pagination, explicit zero counts, and no-JavaScript rendering.
 - Added dated GitHub Stars and Hugging Face download labels to the project
   gallery. Download counts use the official last-month metric, not lifetime
   totals. Shared Qwen-Image repository counts are marked "series stars".
@@ -173,9 +197,9 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
 - Qwen Image 3.1 is included at the author's request. Version-specific official
   release links could not yet be verified; do not infer links or release specs.
 
-Citation counts are a dated snapshot, not a live counter. Update the total,
-h-index, i10-index, Golden Noise highlight and publication entry, and snapshot
-date together.
+Citation figures now refresh automatically through the daily workflow. This
+verification section records the initial 11 December snapshot; current values
+and individual successful-fetch timestamps are published in `data/metrics.json`.
 
 ## Project Metrics
 
@@ -195,8 +219,10 @@ either model version independently. Bench downloads refer to its judge model.
 Unavailable metrics are omitted, not displayed as zero. Qwen Image 3.1 and
 Flash/Turbo remain without metrics because no version-specific public repository
 or model entry has been verified. The labels link to their sources, work without
-JavaScript, and make no third-party API requests at page load. Update the HTML
-labels, accessible descriptions, snapshot date, and this table together.
+JavaScript, and make no third-party API requests at page load. Update
+the initial fallback snapshot only when adding a new source. The build updates
+labels, accessible descriptions, and successful-fetch dates automatically.
+The table above records the initial snapshot, not a live counter.
 
 Validated the seven metric links, exact values, shared-repository labels,
 Contributor credit, and absence of unverified download counts with Playwright
@@ -227,14 +253,47 @@ and stored unchanged as `images/projects/qwen.png`.
 Qwen Image 3.1 is marked as continuing work, not a verified public release.
 Do not infer release availability from its inclusion in the project gallery.
 
-## Deployment
+## Automatic Refresh and Deployment
 
-Push changes to GitHub and let GitHub Pages publish the site:
+GitHub Actions builds and publishes the static site from `source` on each push
+and daily at **09:17 Asia/Shanghai (01:17 UTC)**. Scheduled runs may be queued by
+GitHub. The workflow can also be run from the Actions tab; enable `force_refresh`
+to fetch immediately. Pages uses **GitHub Actions** as its publishing source.
 
-```bash
-git add .
-git commit -m "Update homepage"
-git push origin source
-```
+The build reads the last deployed `data/metrics.json` first, merges it with the
+checked-in fallback, then fetches sources independently:
+
+- GitHub REST API: repository `stargazers_count`.
+- Hugging Face public model API: last-month `downloads`, not lifetime totals.
+- Public Google Scholar profile: citations, h-index, i10-index, and article
+  counts. Pagination is followed to completion. No login, CAPTCHA bypass,
+  paid scraping service, or additional secret is used.
+
+Scholar articles use verified stable IDs; renamed works such as Qwen-Image-Flash
+remain matched correctly. Newly configured articles without an ID can match one
+unique exact normalized title. Ambiguous or missing matches show **Citations
+unavailable**. The initial homepage has 28 matched papers and one unmatched work,
+*The Blessing of Smooth Initialization for Video Diffusion Models*. An empty
+citation cell for a verified Scholar article is displayed as **0 citations**.
+Homepage papers/reports remains the curated bibliography count, not a sum of
+Scholar rows. Missing articles retain any earlier verified count with its own date.
+
+If a source is rate-limited, returns a challenge page, times out, or produces
+invalid/incomplete data, its last successful values and dates remain unchanged.
+Other sources still update. The page notes retained figures, and the Actions
+summary reports the failure. Google Scholar availability cannot be guaranteed;
+no counts are fabricated or silently replaced with a different citation index.
+
+The generated artifact contains only the public static page, assets, and metric
+snapshot. There are no daily source commits, no automated PR merges, and no
+browser API polling. The workflow needs `contents: read` for the build and
+`pages: write` / `id-token: write` for deployment. Source branch protection is
+preserved. Public GitHub repositories can have scheduled workflows disabled
+after 60 days without repository activity; re-enable the workflow in Actions if
+GitHub pauses it.
+
+To publish content changes, merge the PR into `source`; the workflow handles
+refresh and deployment. The last deployed site remains available if a build or
+deployment fails. Tests and an offline build also run on pull requests.
 
 The live site is available at [https://klayand.github.io/](https://klayand.github.io/).
