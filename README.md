@@ -106,6 +106,9 @@ Place new paper preview images under `images/papers/` and reference them with re
   cropping and compressed to WebP. The source animation remains available on
   the linked official project page.
 - Updated the citation snapshot date, footer date, and sitemap together.
+- Added dated GitHub Stars and Hugging Face download labels to the project
+  gallery. Download counts use the official last-month metric, not lifetime
+  totals. Shared Qwen-Image repository counts are marked "series stars".
 - Validated with Playwright/Chrome at 1440, 768, 390, and 320px: no horizontal
   overflow, missing images, or runtime errors. Checked the Contributor label,
   project links, updated citation figures, and publication filtering. Existing
@@ -173,6 +176,32 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
 Citation counts are a dated snapshot, not a live counter. Update the total,
 h-index, i10-index, Golden Noise highlight and publication entry, and snapshot
 date together.
+
+## Project Metrics
+
+Snapshot: 11 December 2026. Values were fetched from the public GitHub repository
+API (`stargazers_count`) and Hugging Face model API (`downloads`). The latter
+matches **Downloads last month** on the corresponding model page.
+
+| Project | GitHub stars | Hugging Face downloads last month |
+| --- | ---: | ---: |
+| Qwen Image 2.1 | [2,336](https://github.com/QwenLM/Qwen-Image-2.1/stargazers) | [310,925](https://huggingface.co/Qwen/Qwen-Image-2.1) |
+| Qwen-SVG | [1,784](https://github.com/QwenLM/Qwen-SVG/stargazers) | No official Qwen model entry found |
+| Qwen Image 3.0 / 2.0 | [8,533 series stars](https://github.com/QwenLM/Qwen-Image/stargazers) | No version-specific official Qwen model entry found |
+| Qwen-Image-Bench | [169](https://github.com/QwenLM/Qwen-Image-Bench/stargazers) | [15,587](https://huggingface.co/Qwen/Qwen-Image-Bench) |
+
+The series count belongs to the shared `QwenLM/Qwen-Image` repository, not to
+either model version independently. Bench downloads refer to its judge model.
+Unavailable metrics are omitted, not displayed as zero. Qwen Image 3.1 and
+Flash/Turbo remain without metrics because no version-specific public repository
+or model entry has been verified. The labels link to their sources, work without
+JavaScript, and make no third-party API requests at page load. Update the HTML
+labels, accessible descriptions, snapshot date, and this table together.
+
+Validated the seven metric links, exact values, shared-repository labels,
+Contributor credit, and absence of unverified download counts with Playwright
+in Chrome. Layout checks at 1440, 768, 390, and 320px found no horizontal
+overflow or missing images; `git diff --check` also passed.
 
 ## Project Covers
 
