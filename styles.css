@@ -108,7 +108,8 @@ h1 { color: var(--ink); font: 400 84px/1 "Newsreader", Georgia, serif; margin-bo
 .text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: 12px; font-weight: 500; background: none; border: 0; padding: 0; min-height: 36px; }
 .text-link:hover { text-decoration: underline; }
 .section-heading > .text-link { flex-shrink: 0; }
-.industry-intro { color: var(--muted); font-size: 13px; max-width: 650px; margin-bottom: 30px; }
+.industry-intro { color: var(--muted); font-size: 13px; max-width: 650px; margin-bottom: 10px; }
+.project-metrics-note { color: var(--muted); font-size: 10px; line-height: 1.8; margin-bottom: 30px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 26px; }
 .industry-project { display: flex; flex-direction: column; scroll-margin-top: 100px; }
 .project-cover { aspect-ratio: 16 / 9; min-width: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: end; padding: 22px; margin-bottom: 16px; overflow: hidden; }
@@ -129,6 +130,11 @@ h1 { color: var(--ink); font: 400 84px/1 "Newsreader", Georgia, serif; margin-bo
 .project-copy { flex: 1; display: flex; flex-direction: column; }
 .project-copy > p { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 12px; }
 .project-copy .project-availability { font-size: 10px; }
+.project-stats { display: flex; flex-wrap: wrap; gap: 7px 8px; margin-bottom: 12px; }
+.project-stat { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px; background: var(--soft); color: var(--muted); font-size: 10px; line-height: 1.4; white-space: nowrap; }
+.project-stat svg { flex-shrink: 0; color: var(--accent); }
+.project-stat strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.project-stat:hover { border-color: #aabfab; color: var(--accent); }
 .project-links { display: flex; flex-wrap: wrap; gap: 0 15px; margin-top: auto; }
 .project-links a { font-size: 11px; font-weight: 500; color: var(--accent); padding: 4px 0; min-height: 30px; text-decoration: underline; text-decoration-color: #c8d8cb; }
 .project-links a:hover { text-decoration-color: currentColor; }
