@@ -1,0 +1,131 @@
+{
+  "profile_id": "u6TjscAAAAAJ",
+  "github_repositories": [
+    "QwenLM/Qwen-SVG",
+    "QwenLM/Qwen-Image-2.1",
+    "QwenLM/Qwen-Image",
+    "QwenLM/Qwen-Image-Bench"
+  ],
+  "huggingface_models": [
+    "Qwen/Qwen-Image-2.1",
+    "Qwen/Qwen-Image-Bench"
+  ],
+  "papers": {
+    "qwen-image-hd": {
+      "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
+      "scholar_id": "u6TjscAAAAAJ:aqlVkmm33-oC"
+    },
+    "da-dmd": {
+      "title": "Disagreement-Aware Distribution Matching Distillation for Few-Step Diffusion Models",
+      "scholar_id": "u6TjscAAAAAJ:qxL8FJ1GzNcC"
+    },
+    "qwen-image-pe": {
+      "title": "Qwen-Image-PE: Learning Visual Design for Text-to-Image Prompt Enhancement",
+      "scholar_id": "u6TjscAAAAAJ:M3ejUd6NZC8C"
+    },
+    "qwen-layered-15": {
+      "title": "Qwen-Image-Layered 1.5: Unified Image Generation and Editing with Native Transparency Awareness",
+      "scholar_id": "u6TjscAAAAAJ:4TOpqqG69KYC"
+    },
+    "golden-anchor": {
+      "title": "Golden Anchor for Video Generation",
+      "scholar_id": "u6TjscAAAAAJ:_kc_bZDykSQC"
+    },
+    "qwen-image-rl": {
+      "title": "Qwen-Image-2.0-RL Technical Report",
+      "scholar_id": "u6TjscAAAAAJ:KlAtU1dfN6UC"
+    },
+    "qwen-image-agent": {
+      "title": "Qwen-Image-Agent: Bridging the Context Gap in Real-World Image Generation",
+      "scholar_id": "u6TjscAAAAAJ:kNdYIx-mwKoC"
+    },
+    "qwen-robotworld": {
+      "title": "Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation",
+      "scholar_id": "u6TjscAAAAAJ:3fE2CSJIrl8C"
+    },
+    "qwen-image-2": {
+      "title": "Qwen-Image-2.0 Technical Report",
+      "scholar_id": "u6TjscAAAAAJ:8k81kl-MbHgC"
+    },
+    "qwen-vae-2": {
+      "title": "Qwen-Image-VAE-2.0 Technical Report",
+      "scholar_id": "u6TjscAAAAAJ:0EnyYjriUFMC"
+    },
+    "qwen-flash": {
+      "title": "Qwen-Image-Flash: Rethinking the Training Recipe for Few-Step Distillation",
+      "scholar_id": "u6TjscAAAAAJ:MXK_kJrjxJIC"
+    },
+    "qwen-bench": {
+      "title": "Qwen-Image-Bench: From Generation to Creation in Text-to-Image Evaluation",
+      "scholar_id": "u6TjscAAAAAJ:5nxA0vEk-isC"
+    },
+    "amd": {
+      "title": "Optimizing Few-Step Generation with Adaptive Matching Distillation",
+      "scholar_id": "u6TjscAAAAAJ:ufrVoPGSRksC"
+    },
+    "liveditor": {
+      "title": "Lightning Unified Video Editing via In-Context Sparse Attention",
+      "scholar_id": "u6TjscAAAAAJ:UebtZRa9Y70C"
+    },
+    "casa": {
+      "title": "Exploring Data-Free LoRA Transferability for Video Diffusion Models",
+      "scholar_id": "u6TjscAAAAAJ:Se3iqnhoufwC"
+    },
+    "pisa": {
+      "title": "PISA: Piecewise Sparse Attention Is Wiser for Efficient Diffusion Transformers",
+      "scholar_id": "u6TjscAAAAAJ:WF5omc3nYNoC"
+    },
+    "core2": {
+      "title": "Improved and Accelerated Text-to-Image Generation with Collect, Reflect, and Refine",
+      "scholar_id": "u6TjscAAAAAJ:roLk4NBRz8UC"
+    },
+    "guidance": {
+      "title": "Guidance Matters: Rethinking the Evaluation Pitfall for Text-to-Image Generation",
+      "scholar_id": "u6TjscAAAAAJ:_FxGoFyzp5QC"
+    },
+    "d2c": {
+      "title": "Accelerating Diffusion Model Training under Minimal Budgets: A Condensation-Based Perspective",
+      "scholar_id": "u6TjscAAAAAJ:YOwf2qJgpHMC"
+    },
+    "golden-noise": {
+      "title": "Golden Noise for Diffusion Models: A Learning Framework",
+      "scholar_id": "u6TjscAAAAAJ:IjCSPb-OGe4C"
+    },
+    "iv-mixed": {
+      "title": "IV-Mixed Sampler: Leveraging Image Diffusion Models for Enhanced Video Synthesis",
+      "scholar_id": "u6TjscAAAAAJ:UeHWp8X0CEIC"
+    },
+    "zigzag": {
+      "title": "Zigzag Diffusion Sampling: Diffusion Models Can Self-Improve via Self-Reflection",
+      "scholar_id": "u6TjscAAAAAJ:YsMSGLbcyi4C"
+    },
+    "mgt": {
+      "title": "Bag of Design Choices for Inference of High-Resolution Masked Generative Transformer",
+      "scholar_id": "u6TjscAAAAAJ:zYLM7Y9cAGgC"
+    },
+    "rf-sampling": {
+      "title": "Reflective Flow Sampling Enhancement",
+      "scholar_id": "u6TjscAAAAAJ:LkGwnXOMwfcC"
+    },
+    "edc": {
+      "title": "Elucidating the Design Space of Dataset Condensation",
+      "scholar_id": "u6TjscAAAAAJ:2osOgNQ5qMEC"
+    },
+    "rcka": {
+      "title": "Rethinking Centered Kernel Alignment in Knowledge Distillation",
+      "scholar_id": "u6TjscAAAAAJ:9yKSN-GCB0IC"
+    },
+    "similar-target": {
+      "title": "Enhancing Adversarial Attacks: The Similar Target Method",
+      "scholar_id": "u6TjscAAAAAJ:qjMakFHDy7sC"
+    },
+    "afn": {
+      "title": "AFN: Adaptive Fusion Normalization via an Encoder-Decoder Framework",
+      "scholar_id": "u6TjscAAAAAJ:u5HHmVD_uO8C"
+    },
+    "smooth-initialization": {
+      "title": "The Blessing of Smooth Initialization for Video Diffusion Models",
+      "scholar_id": null
+    }
+  }
+}

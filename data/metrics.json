@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "profile_id": "u6TjscAAAAAJ",
+  "generated_at": "2026-12-11T06:08:18+00:00",
+  "github": {
+    "QwenLM/Qwen-Image-2.1": {
+      "stars": 2336,
+      "updated_at": "2026-12-11T05:39:54+00:00",
+      "last_attempt_at": "2026-12-11T05:39:54+00:00",
+      "status": "ok"
+    },
+    "QwenLM/Qwen-SVG": {
+      "stars": 1784,
+      "updated_at": "2026-12-11T05:39:54+00:00",
+      "last_attempt_at": "2026-12-11T05:39:54+00:00",
+      "status": "ok"
+    },
+    "QwenLM/Qwen-Image": {
+      "stars": 8533,
+      "updated_at": "2026-12-11T05:39:54+00:00",
+      "last_attempt_at": "2026-12-11T05:39:54+00:00",
+      "status": "ok"
+    },
+    "QwenLM/Qwen-Image-Bench": {
+      "stars": 169,
+      "updated_at": "2026-12-11T05:39:54+00:00",
+      "last_attempt_at": "2026-12-11T05:39:54+00:00",
+      "status": "ok"
+    }
+  },
+  "huggingface": {
+    "Qwen/Qwen-Image-2.1": {
+      "downloads": 310925,
+      "updated_at": "2026-12-11T05:39:54+00:00",
+      "last_attempt_at": "2026-12-11T05:39:54+00:00",
+      "status": "ok"
+    },
+    "Qwen/Qwen-Image-Bench": {
+      "downloads": 15587,
+      "updated_at": "2026-12-11T05:39:54+00:00",
+      "last_attempt_at": "2026-12-11T05:39:54+00:00",
+      "status": "ok"
+    }
+  },
+  "scholar": {
+    "totals": {
+      "citations": 560,
+      "h_index": 12,
+      "i10_index": 13
+    },
+    "papers": {
+      "u6TjscAAAAAJ:IjCSPb-OGe4C": {
+        "title": "Golden noise for diffusion models: A learning framework",
+        "citations": 138,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:2osOgNQ5qMEC": {
+        "title": "Elucidating the Design Space of Dataset Condensation",
+        "citations": 63,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:YsMSGLbcyi4C": {
+        "title": "Zigzag diffusion sampling: Diffusion models can self-improve via self-reflection",
+        "citations": 59,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:8k81kl-MbHgC": {
+        "title": "Qwen-Image-2.0 Technical Report",
+        "citations": 58,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:9yKSN-GCB0IC": {
+        "title": "Rethinking Centered Kernel Alignment in Knowledge Distillation",
+        "citations": 48,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:WF5omc3nYNoC": {
+        "title": "Pisa: Piecewise sparse attention is wiser for efficient diffusion transformers",
+        "citations": 25,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:5nxA0vEk-isC": {
+        "title": "Qwen-image-bench: From generation to creation in text-to-image evaluation",
+        "citations": 24,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:3fE2CSJIrl8C": {
+        "title": "Qwen-robotworld technical report: Unifying embodied world modeling through language-conditioned video generation",
+        "citations": 17,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:KlAtU1dfN6UC": {
+        "title": "Qwen-Image-2.0-RL Technical Report",
+        "citations": 15,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:kNdYIx-mwKoC": {
+        "title": "Qwen-Image-Agent: Bridging the Context Gap in Real-World Image Generation",
+        "citations": 15,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:ufrVoPGSRksC": {
+        "title": "Optimizing few-step generation with adaptive matching distillation",
+        "citations": 14,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:u-x6o8ySG0sC": {
+        "title": "Se-protonet: Prototypical network with squeeze-and-excitation blocks for bioacoustic event detection",
+        "citations": 13,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:YOwf2qJgpHMC": {
+        "title": "Accelerating diffusion model training under minimal budgets: A condensation-based perspective",
+        "citations": 10,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:UebtZRa9Y70C": {
+        "title": "Lightning Unified Video Editing via In-Context Sparse Attention",
+        "citations": 8,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:zYLM7Y9cAGgC": {
+        "title": "Bag of design choices for inference of high-resolution masked generative transformer",
+        "citations": 8,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:roLk4NBRz8UC": {
+        "title": "Improved and Accelerated Text-to-Image Generation with Collect, Reflect, and Refine",
+        "citations": 7,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:_FxGoFyzp5QC": {
+        "title": "Guidance Matters: Rethinking the Evaluation Pitfall for Text-to-Image Generation",
+        "citations": 7,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:UeHWp8X0CEIC": {
+        "title": "IV-Mixed Sampler: Leveraging Image Diffusion Models for Enhanced Video Synthesis",
+        "citations": 7,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:u5HHmVD_uO8C": {
+        "title": "Afn: Adaptive fusion normalization via an encoder-decoder framework",
+        "citations": 6,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:qjMakFHDy7sC": {
+        "title": "Enhancing adversarial attacks: The similar target method",
+        "citations": 5,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:0EnyYjriUFMC": {
+        "title": "Qwen-Image-VAE-2.0 Technical Report",
+        "citations": 4,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:Se3iqnhoufwC": {
+        "title": "Exploring Data-Free LoRA Transferability for Video Diffusion Models",
+        "citations": 4,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:M3ejUd6NZC8C": {
+        "title": "Qwen-Image-PE: Learning Visual Design for Text-to-Image Prompt Enhancement",
+        "citations": 2,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:MXK_kJrjxJIC": {
+        "title": "Qwen-Image-Flash: Beyond Objective Design",
+        "citations": 2,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:4TOpqqG69KYC": {
+        "title": "Qwen-Image-Layered 1.5: Unified Image Generation and Editing with Native Transparency Awareness",
+        "citations": 1,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:aqlVkmm33-oC": {
+        "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
+        "citations": 0,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:qxL8FJ1GzNcC": {
+        "title": "Disagreement-Aware Distribution Matching Distillation for Few-Step Diffusion Models",
+        "citations": 0,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:_kc_bZDykSQC": {
+        "title": "Golden Anchor for Video Generation",
+        "citations": 0,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      },
+      "u6TjscAAAAAJ:LkGwnXOMwfcC": {
+        "title": "Reflective Flow Sampling Enhancement",
+        "citations": 0,
+        "updated_at": "2026-12-11T06:08:18+00:00",
+        "status": "ok"
+      }
+    },
+    "updated_at": "2026-12-11T06:08:18+00:00",
+    "last_attempt_at": "2026-12-11T06:08:18+00:00",
+    "status": "ok"
+  }
+}
