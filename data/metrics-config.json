@@ -11,6 +11,10 @@
     "Qwen/Qwen-Image-Bench"
   ],
   "papers": {
+    "qwen-svg": {
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "scholar_id": null
+    },
     "qwen-image-hd": {
       "title": "Qwen-Image-HD: Autoregressive Diffusion for High Definition Image Generation",
       "scholar_id": "u6TjscAAAAAJ:aqlVkmm33-oC"
