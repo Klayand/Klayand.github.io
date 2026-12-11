@@ -120,15 +120,17 @@ Place new paper preview images under `images/papers/` and reference them with re
 - Added Qwen-SVG to the project gallery and recent highlights with an explicit
   Contributor credit, as specified by the author. Project descriptions and
   resource links follow the official Qwen-SVG repository and blog. It is a
-  project contribution, not an additional authored publication; the curated
-  bibliography and papers/reports metric remain at 29.
+  project contribution. Subsequently added its December technical report to
+  the publication list at the author's request, explicitly marked Contributor.
+  The curated list now contains 30 papers/reports, including that contribution;
+  this is not presented as 30 first-author or core-author papers.
 - Used a static frame of the official Qwen-SVG README banner, resized without
   cropping and compressed to WebP. The source animation remains available on
   the linked official project page.
 - Updated the citation snapshot date, footer date, and sitemap together.
 - Added daily automatic refresh for project metrics and the Scholar profile,
-  plus source-linked citation counts for 28 matched publications. The one
-  unmatched work is labeled unavailable. Verified failure retention, title
+  plus source-linked citation counts for 28 matched publications. Unmatched
+  works are labeled unavailable. Verified failure retention, title
   changes, pagination, explicit zero counts, and no-JavaScript rendering.
 - Added dated GitHub Stars and Hugging Face download labels to the project
   gallery. Download counts use the official last-month metric, not lifetime
@@ -152,12 +154,18 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
   560 total citations, h-index 12, i10-index 13, and 138 citations for Golden Noise.
   The full profile contains 29 entries, including preprints and technical reports;
   this is not a count of first-author or accepted conference papers. The homepage
-  now contains 29 curated entries, also reflected in the papers/reports metric.
+  now contains 30 curated entries including the Qwen-SVG contributor report,
+  also reflected in the papers/reports metric.
 - [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) and its
   [official blog](https://qwen.ai/blog?id=qwen-svg): description and resource
   links verified on 11 December 2026. Zikai Zhou is credited as Contributor
-  at his request. The project is not added to the authored publication list,
-  and no model-weight availability is inferred from its announcement.
+  at his request. Its [official technical report](https://github.com/QwenLM/Qwen-SVG/blob/main/Qwen-SVG-tech-report.pdf)
+  is dated December 2026 and lists Qwen-Image Team on the first page. Page 19
+  explicitly lists Zikai Zhou in the Contributor group, distinct from Core
+  Contributor. Added as the first selected report with that role clearly labeled;
+  the preview is the PDF first page rendered locally. No arXiv ID or conference
+  acceptance is inferred. Its Scholar ID is currently unset; automatic matching
+  will pick it up if its exact title appears in the public profile.
 - [Qwen-Image-HD](https://arxiv.org/abs/2611.32736): submitted 24 November 2026;
   title, author order, and summary checked against the arXiv abstract and PDF on
   29 November 2026. Zikai Zhou is fourth author; the displayed author list uses
@@ -272,8 +280,9 @@ checked-in fallback, then fetches sources independently:
 Scholar articles use verified stable IDs; renamed works such as Qwen-Image-Flash
 remain matched correctly. Newly configured articles without an ID can match one
 unique exact normalized title. Ambiguous or missing matches show **Citations
-unavailable**. The initial homepage has 28 matched papers and one unmatched work,
-*The Blessing of Smooth Initialization for Video Diffusion Models*. An empty
+unavailable**. The homepage currently has 28 matched papers and two unmatched
+works: *The Blessing of Smooth Initialization for Video Diffusion Models* and
+the newly added Qwen-SVG report. An empty
 citation cell for a verified Scholar article is displayed as **0 citations**.
 Homepage papers/reports remains the curated bibliography count, not a sum of
 Scholar rows. Missing articles retain any earlier verified count with its own date.

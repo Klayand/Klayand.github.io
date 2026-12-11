@@ -125,19 +125,21 @@ class RenderingTests(unittest.TestCase):
     def test_citation_labels_and_existing_content(self):
         original=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
         rendered=BeautifulSoup(metrics.render_html(str(original),CONFIG,SEED),'html.parser')
-        self.assertEqual(len(rendered.select('.paper-citation')),29)
+        self.assertEqual(len(rendered.select('.paper-citation')),len(CONFIG['papers']))
         self.assertEqual(len(rendered.select('.paper-citation a')),28)
-        self.assertEqual(len(rendered.select('.paper-citation.is-unavailable')),1)
+        self.assertEqual(len(rendered.select('.paper-citation.is-unavailable')),2)
         self.assertEqual(rendered.select_one('[data-paper-id="da-dmd"] .paper-citation').get_text(),'0 citations')
         self.assertEqual(rendered.select_one('[data-paper-id="golden-noise"] .paper-citation').get_text(),'138 citations')
         self.assertEqual(rendered.select_one('[data-paper-id="qwen-layered-15"] .paper-citation').get_text(),'1 citation')
         self.assertEqual(rendered.select_one('#qwen-svg .project-meta strong').get_text(),'Contributor')
+        self.assertIn('Contributor',rendered.select_one('#qwen-svg-paper .authors').get_text())
+        self.assertIn('Technical Report 2026',rendered.select_one('#qwen-svg-paper .pub-meta').get_text())
         for old,new in zip(original.select('.publication'),rendered.select('.publication')):
             for selector in ['h3','.authors','.summary']:
                 self.assertEqual(old.select_one(selector).get_text(),new.select_one(selector).get_text())
         # Rendering twice must not duplicate per-paper counts.
         rerendered=BeautifulSoup(metrics.render_html(str(rendered),CONFIG,SEED),'html.parser')
-        self.assertEqual(len(rerendered.select('.paper-citation')),29)
+        self.assertEqual(len(rerendered.select('.paper-citation')),len(CONFIG['papers']))
 
     def test_failed_refresh_is_marked_without_falsely_advancing_dates(self):
         def fail(url):raise OSError('temporarily unavailable')
