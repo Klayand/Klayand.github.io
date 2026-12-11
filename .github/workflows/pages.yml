@@ -37,7 +37,7 @@ jobs:
       - name: Refresh public metrics and build static pages
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          FORCE_REFRESH: ${{ inputs.force_refresh || false }}
+          FORCE_REFRESH: ${{ github.event_name == 'schedule' || inputs.force_refresh || false }}
         run: |
           if [ "$FORCE_REFRESH" = "true" ]; then
             python scripts/update_metrics.py --force
