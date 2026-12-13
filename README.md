@@ -140,18 +140,31 @@ Place new paper preview images under `images/papers/` and reference them with re
   project links, updated citation figures, and publication filtering. Existing
   publication entries are unchanged apart from Golden Noise's citation count.
 
+## Metrics Refresh - 13 December 2026
+
+- Refreshed all public sources: 572 citations, h-index 12, i10-index 13, and
+  140 citations for Golden Noise; updated every matched paper's count.
+- Recovered from the scheduled runner's Scholar HTTP 403 by fetching the public
+  profile successfully from the local environment and publishing that verified
+  snapshot. All project metrics were fetched again at the same time.
+- Updated the checked-in fallback and visible HTML dates so a future upstream
+  failure retains this newer snapshot. The daily schedule remains enabled.
+- Decoupled deterministic tests from the production snapshot by preserving the
+  original sample in `tests/fixtures/metrics.json`; changing counts no longer
+  requires changing test expectations. The production snapshot is still validated.
+
 ## Content Verification
 
-Citation snapshot updated: 11 December 2026. The public Google Scholar profile
-was fetched directly from both its Chinese and English interfaces; both returned
-the same metrics. Publication titles and author lists were last cross-checked
+Citation snapshot updated: 13 December 2026. The public Google Scholar profile
+was fetched directly from its English interface. The 11 December snapshot was
+previously cross-checked with its Chinese interface. Publication titles and author lists were last cross-checked
 against arXiv and ACL Anthology on 9 November 2026. Existing model release
 information and cover sources retain their 22 September 2026 verification date.
 DA-DMD was separately verified against its arXiv abstract and PDF on
 20 November 2026 and added to the selected papers and recent highlights.
 
 - [Google Scholar](https://scholar.google.com/citations?user=u6TjscAAAAAJ&hl=en&pagesize=100):
-  560 total citations, h-index 12, i10-index 13, and 138 citations for Golden Noise.
+  572 total citations, h-index 12, i10-index 13, and 140 citations for Golden Noise.
   The full profile contains 29 entries, including preprints and technical reports;
   this is not a count of first-author or accepted conference papers. The homepage
   now contains 30 curated entries including the Qwen-SVG contributor report,
@@ -206,21 +219,21 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
   release links could not yet be verified; do not infer links or release specs.
 
 Citation figures now refresh automatically through the daily workflow. This
-verification section records the initial 11 December snapshot; current values
+verification section records the 13 December snapshot; current values
 and individual successful-fetch timestamps are published in `data/metrics.json`.
 
 ## Project Metrics
 
-Snapshot: 11 December 2026. Values were fetched from the public GitHub repository
+Snapshot: 13 December 2026. Values were fetched from the public GitHub repository
 API (`stargazers_count`) and Hugging Face model API (`downloads`). The latter
 matches **Downloads last month** on the corresponding model page.
 
 | Project | GitHub stars | Hugging Face downloads last month |
 | --- | ---: | ---: |
-| Qwen Image 2.1 | [2,336](https://github.com/QwenLM/Qwen-Image-2.1/stargazers) | [310,925](https://huggingface.co/Qwen/Qwen-Image-2.1) |
-| Qwen-SVG | [1,784](https://github.com/QwenLM/Qwen-SVG/stargazers) | No official Qwen model entry found |
+| Qwen Image 2.1 | [2,348](https://github.com/QwenLM/Qwen-Image-2.1/stargazers) | [313,237](https://huggingface.co/Qwen/Qwen-Image-2.1) |
+| Qwen-SVG | [2,987](https://github.com/QwenLM/Qwen-SVG/stargazers) | No official Qwen model entry found |
 | Qwen Image 3.0 / 2.0 | [8,533 series stars](https://github.com/QwenLM/Qwen-Image/stargazers) | No version-specific official Qwen model entry found |
-| Qwen-Image-Bench | [169](https://github.com/QwenLM/Qwen-Image-Bench/stargazers) | [15,587](https://huggingface.co/Qwen/Qwen-Image-Bench) |
+| Qwen-Image-Bench | [169](https://github.com/QwenLM/Qwen-Image-Bench/stargazers) | [17,229](https://huggingface.co/Qwen/Qwen-Image-Bench) |
 
 The series count belongs to the shared `QwenLM/Qwen-Image` repository, not to
 either model version independently. Bench downloads refer to its judge model.
@@ -228,9 +241,9 @@ Unavailable metrics are omitted, not displayed as zero. Qwen Image 3.1 and
 Flash/Turbo remain without metrics because no version-specific public repository
 or model entry has been verified. The labels link to their sources, work without
 JavaScript, and make no third-party API requests at page load. Update
-the initial fallback snapshot only when adding a new source. The build updates
+the fallback snapshot when adding a source or recovering from an upstream failure. The build updates
 labels, accessible descriptions, and successful-fetch dates automatically.
-The table above records the initial snapshot, not a live counter.
+The table above records the dated snapshot, not a live counter.
 
 Validated the seven metric links, exact values, shared-repository labels,
 Contributor credit, and absence of unverified download counts with Playwright
