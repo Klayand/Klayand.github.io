@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import update_metrics as metrics
 
 CONFIG = json.loads((ROOT / "data/metrics-config.json").read_text())
-SEED = json.loads((ROOT / "data/metrics.json").read_text())
+# Keep parser/recovery expectations stable while the real snapshot is refreshed.
+SEED = json.loads((ROOT / "tests/fixtures/metrics.json").read_text())
 NOW = "2026-12-12T01:17:00+00:00"
 
 
@@ -107,6 +108,7 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(result['scholar']['updated_at'],SEED['scholar']['updated_at'])
 
     def test_cache_rejects_wrong_profile_invalid_numbers_and_keeps_newer_values(self):
+        metrics.validate_cache(json.loads((ROOT / "data/metrics.json").read_text()),CONFIG)
         metrics.validate_cache(SEED,CONFIG)
         for bad in [-1,True,'123']:
             candidate=copy.deepcopy(SEED)
