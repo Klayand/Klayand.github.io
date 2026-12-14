@@ -11,6 +11,10 @@
     "Qwen/Qwen-Image-Bench"
   ],
   "papers": {
+    "qwen-image-21": {
+      "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+      "scholar_id": null
+    },
     "qwen-svg": {
       "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
       "scholar_id": null

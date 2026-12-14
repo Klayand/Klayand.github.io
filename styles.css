@@ -164,7 +164,7 @@ h1 { color: var(--ink); font: 400 84px/1 "Newsreader", Georgia, serif; margin-bo
 .publication h3 { font-size: 18px; line-height: 1.5; margin-bottom: 8px; max-width: 850px; }
 .publication h3 a:hover { text-decoration: underline; }
 .publication .authors { font-size: 12px; line-height: 1.8; color: var(--muted); margin-bottom: 7px; }
-.authors strong { color: var(--ink); font-weight: 600; }
+.authors strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .publication .summary { font-size: 13px; line-height: 1.85; color: var(--muted); max-width: 830px; }
 .publication.featured h3 { color: var(--accent); }
 .publication.featured .pub-meta span:last-child { color: var(--rose); }

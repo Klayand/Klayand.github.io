@@ -185,8 +185,11 @@ class RenderingTests(unittest.TestCase):
         original=BeautifulSoup((ROOT/'index.html').read_text(),'html.parser')
         rendered=BeautifulSoup(metrics.render_html(str(original),CONFIG,SEED),'html.parser')
         self.assertEqual(len(rendered.select('.paper-citation')),len(CONFIG['papers']))
-        self.assertEqual(len(rendered.select('.paper-citation a')),28)
-        self.assertEqual(len(rendered.select('.paper-citation.is-unavailable')),2)
+        self.assertEqual({a['data-paper-id'] for a in rendered.select('article.publication')}, set(CONFIG['papers']))
+        unavailable = {badge.find_parent('article')['data-paper-id']
+                       for badge in rendered.select('.paper-citation.is-unavailable')}
+        self.assertEqual(unavailable, {'qwen-image-21', 'qwen-svg', 'smooth-initialization'})
+        self.assertEqual(len(rendered.select('.paper-citation a')),len(CONFIG['papers'])-len(unavailable))
         self.assertEqual(rendered.select_one('[data-paper-id="da-dmd"] .paper-citation').get_text(),'0 citations')
         self.assertEqual(rendered.select_one('[data-paper-id="golden-noise"] .paper-citation').get_text(),'138 citations')
         self.assertEqual(rendered.select_one('[data-paper-id="qwen-layered-15"] .paper-citation').get_text(),'1 citation')

@@ -168,8 +168,13 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
   579 total citations, h-index 12, i10-index 13, and 141 citations for Golden Noise.
   The full profile contains 29 entries, including preprints and technical reports;
   this is not a count of first-author or accepted conference papers. The homepage
-  now contains 30 curated entries including the Qwen-SVG contributor report,
+  now contains 31 curated entries including the Qwen-SVG contributor report,
   also reflected in the papers/reports metric.
+- [Qwen-Image-2.1](https://arxiv.org/abs/2612.18943) was submitted on 11 December
+  2026. The title and the first 14 authors through Zikai Zhou follow arXiv and
+  Section 7 of the PDF. The preview comes from the first page of v1. The
+  reported 6.70× speedup compares against full attention with eight reference
+  images and one output, all at 1024 × 1024.
 - [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) and its
   [official blog](https://qwen.ai/blog?id=qwen-svg): description and resource
   links verified on 11 December 2026. Zikai Zhou is credited as Contributor
@@ -296,9 +301,9 @@ checked-in fallback, then fetches sources independently:
 Scholar articles use verified stable IDs; renamed works such as Qwen-Image-Flash
 remain matched correctly. Newly configured articles without an ID can match one
 unique exact normalized title. Ambiguous or missing matches show **Citations
-unavailable**. The homepage currently has 28 matched papers and two unmatched
-works: *The Blessing of Smooth Initialization for Video Diffusion Models* and
-the newly added Qwen-SVG report. An empty
+unavailable**. As of 14 December 2026, 28 papers matched the profile.
+Qwen-Image-2.1, Qwen-SVG and *The Blessing of Smooth Initialization for Video
+Diffusion Models* still await a match. An empty
 citation cell for a verified Scholar article is displayed as **0 citations**.
 Homepage papers/reports remains the curated bibliography count, not a sum of
 Scholar rows. Missing articles retain any earlier verified count with its own date.
