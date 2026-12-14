@@ -4,12 +4,14 @@ import sys
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import update_metrics as metrics
+import sync_scholar
 
 CONFIG = json.loads((ROOT / "data/metrics-config.json").read_text())
 # Keep parser/recovery expectations stable while the real snapshot is refreshed.
@@ -119,6 +121,63 @@ class RefreshTests(unittest.TestCase):
         merged=metrics.combine_cache(SEED,candidate)
         self.assertEqual(merged['github']['QwenLM/Qwen-SVG']['stars'],2000)
         self.assertEqual(metrics.combine_cache(candidate,SEED)['github']['QwenLM/Qwen-SVG']['stars'],2000)
+
+
+class ScholarRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.config = dict(CONFIG, github_repositories=[], huggingface_models=[])
+        self.snapshot = {
+            "profile_id": CONFIG["profile_id"], "updated_at": NOW,
+            "totals": dict(SEED["scholar"]["totals"], citations=580),
+            "papers": {key: {"title": paper["title"], "citations": paper["citations"]}
+                       for key, paper in SEED["scholar"]["papers"].items()},
+        }
+        uid = CONFIG["papers"]["golden-noise"]["scholar_id"]
+        self.snapshot["papers"][uid]["citations"] = 142
+
+    def test_recovery_after_block_and_late_scheduled_job(self):
+        failed = metrics.refresh(self.config, SEED, NOW, fetch=lambda url: b'challenge', force=True)
+        self.assertEqual(failed["scholar"]["status"], "cached")
+        def unexpected(url):
+            self.fail("A verified same-day snapshot must not be replaced by another request")
+        recovered = metrics.refresh(self.config, failed, NOW, fetch=unexpected, snapshot=self.snapshot)
+        late = metrics.refresh(self.config, recovered, "2026-12-12T15:59:00+00:00",
+                               fetch=unexpected, scheduled=True)
+        self.assertEqual(late["scholar"]["status"], "ok")
+        self.assertEqual(late["scholar"]["totals"]["citations"], 580)
+        uid = CONFIG["papers"]["golden-noise"]["scholar_id"]
+        self.assertEqual(late["scholar"]["papers"][uid]["citations"], 142)
+        self.assertEqual(late["github"], SEED["github"])
+        self.assertFalse(metrics.checked_today(late["scholar"], "2026-12-12T16:01:00+00:00"))
+
+    def test_invalid_snapshots_cannot_replace_live_counts(self):
+        for change in [{"profile_id": "someone-else"}, {"papers": {}},
+                       {"totals": dict(self.snapshot["totals"], citations=0)},
+                       {"updated_at": "2099-01-01T00:00:00+00:00"}]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                metrics.refresh(self.config, SEED, NOW, snapshot=dict(self.snapshot, **change))
+        stale = dict(self.snapshot, updated_at="2020-12-11T01:00:00+00:00")
+        result = metrics.refresh(self.config, SEED, NOW, snapshot=stale)
+        self.assertEqual(result["scholar"], SEED["scholar"])
+
+    def test_local_sync_dispatches_only_once_and_checks_publication(self):
+        published = metrics.refresh(self.config, SEED, NOW, snapshot=self.snapshot)
+        with patch.object(metrics, "published_cache", side_effect=[SEED, published, published]), \
+             patch.object(metrics, "timestamp", return_value=NOW), \
+             patch.object(metrics, "scholar_snapshot", return_value=self.snapshot) as fetch, \
+             patch.object(sync_scholar, "dispatch") as send, patch("time.sleep"):
+            sync_scholar.sync(self.config)
+            sync_scholar.sync(self.config)
+        fetch.assert_called_once()
+        send.assert_called_once_with(self.snapshot)
+
+    def test_no_dispatch_if_scholar_is_unavailable(self):
+        with patch.object(metrics, "published_cache", return_value=SEED), \
+             patch.object(metrics, "timestamp", return_value=NOW), \
+             patch.object(metrics, "scholar_snapshot", side_effect=OSError("403")), \
+             patch.object(sync_scholar, "dispatch") as send, self.assertRaises(OSError):
+            sync_scholar.sync(self.config)
+        send.assert_not_called()
 
 
 class RenderingTests(unittest.TestCase):
