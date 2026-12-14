@@ -155,7 +155,7 @@ Place new paper preview images under `images/papers/` and reference them with re
 
 ## Content Verification
 
-Citation snapshot updated: 13 December 2026. The public Google Scholar profile
+Citation snapshot updated: 14 December 2026. The public Google Scholar profile
 was fetched directly from its English interface. The 11 December snapshot was
 previously cross-checked with its Chinese interface. Publication titles and author lists were last cross-checked
 against arXiv and ACL Anthology on 9 November 2026. Existing model release
@@ -164,7 +164,7 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
 20 November 2026 and added to the selected papers and recent highlights.
 
 - [Google Scholar](https://scholar.google.com/citations?user=u6TjscAAAAAJ&hl=en&pagesize=100):
-  572 total citations, h-index 12, i10-index 13, and 140 citations for Golden Noise.
+  579 total citations, h-index 12, i10-index 13, and 141 citations for Golden Noise.
   The full profile contains 29 entries, including preprints and technical reports;
   this is not a count of first-author or accepted conference papers. The homepage
   now contains 30 curated entries including the Qwen-SVG contributor report,
@@ -175,10 +175,10 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
   at his request. Its [official technical report](https://github.com/QwenLM/Qwen-SVG/blob/main/Qwen-SVG-tech-report.pdf)
   is dated December 2026 and lists Qwen-Image Team on the first page. Page 19
   explicitly lists Zikai Zhou in the Contributor group, distinct from Core
-  Contributor. Added as the first selected report with that role clearly labeled;
-  the preview is the PDF first page rendered locally. No arXiv ID or conference
-  acceptance is inferred. Its Scholar ID is currently unset; automatic matching
-  will pick it up if its exact title appears in the public profile.
+  Contributor. The publication title and project card link to
+  [arXiv 2612.15631](https://arxiv.org/abs/2612.15631), verified on 14 December
+  2026. The project card also keeps the original PDF. The report has no entry
+  in the public Scholar profile yet, so matching by exact title remains enabled.
 - [Qwen-Image-HD](https://arxiv.org/abs/2611.32736): submitted 24 November 2026;
   title, author order, and summary checked against the arXiv abstract and PDF on
   29 November 2026. Zikai Zhou is fourth author; the displayed author list uses
