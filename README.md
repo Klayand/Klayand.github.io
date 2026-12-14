@@ -14,8 +14,9 @@ The site is a lightweight static page for research updates, selected publication
 - `data/metrics-config.json` maps repositories, model IDs, and stable Scholar article IDs.
 - `data/metrics.json` is the checked-in fallback snapshot; the deployed copy contains the latest successful values.
 - `scripts/update_metrics.py` refreshes public metrics and builds `_site/`.
+- `scripts/sync_scholar.py` checks the live citation date and can recover a missed public profile refresh.
 - `.github/workflows/pages.yml` refreshes and publishes daily and on source updates.
-- `tests/test_metrics.py` covers parsing, matching, pagination, and failure recovery.
+- `tests/test_metrics.py` covers parsing, matching, incomplete profiles, and recovery.
 - `images/fonts/` self-hosts DM Sans and Newsreader with their SIL Open Font
   Licenses. `images/icons/` contains Lucide SVGs and its ISC license. The site
   does not request third-party fonts or scripts at runtime.
@@ -286,9 +287,11 @@ checked-in fallback, then fetches sources independently:
 
 - GitHub REST API: repository `stargazers_count`.
 - Hugging Face public model API: last-month `downloads`, not lifetime totals.
-- Public Google Scholar profile: citations, h-index, i10-index, and article
-  counts. Pagination is followed to completion. No login, CAPTCHA bypass,
-  paid scraping service, or additional secret is used.
+- Public Google Scholar profile with citations, h-index, i10-index, and article
+  counts. The request uses the [public profile](https://scholar.google.com/citations?user=u6TjscAAAAAJ&hl=en&pagesize=100)
+  without the pagination parameter excluded by [Scholar's crawler rules](https://scholar.google.com/robots.txt).
+  If the profile no longer fits on one page (up to 100 articles), the build
+  retains the last complete snapshot and reports the issue.
 
 Scholar articles use verified stable IDs; renamed works such as Qwen-Image-Flash
 remain matched correctly. Newly configured articles without an ID can match one
@@ -305,6 +308,29 @@ invalid/incomplete data, its last successful values and dates remain unchanged.
 Other sources still update. The page notes retained figures, and the Actions
 summary reports the failure. Google Scholar availability cannot be guaranteed;
 no counts are fabricated or silently replaced with a different citation index.
+
+### Recovering a missed Scholar update
+
+The scheduled build skips Scholar if a successful snapshot already exists for
+the current calendar day in Shanghai. GitHub and Hugging Face refresh independently.
+The deployment checks the latest published data before replacing it. If that
+check fails three times, the deployed site stays in place.
+
+An optional local check runs with the same virtual environment described above
+and an authenticated GitHub CLI with permission to start the Pages workflow.
+
+```bash
+.venv/bin/python scripts/sync_scholar.py
+```
+
+The helper checks the published timestamp first. If the update is missing,
+it reads the public profile once, validates the profile and article IDs,
+and sends only public counts, titles, identifiers and the observation time to
+the workflow on `source`. GitHub verifies the data again, keeps the newest
+snapshot, and publishes the static site. The helper checks the deployed counts.
+No credentials or profile HTML are sent as workflow inputs. A local scheduler
+requires the computer to be awake and online with access to GitHub and Scholar.
+Use `--force` only to test the recovery path after an earlier successful check.
 
 The generated artifact contains only the public static page, assets, and metric
 snapshot. There are no daily source commits, no automated PR merges, and no

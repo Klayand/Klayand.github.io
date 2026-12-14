@@ -12,6 +12,10 @@ on:
         description: Refresh all sources even when the last success is recent
         type: boolean
         default: false
+      scholar_snapshot:
+        description: Optional public Scholar data from the local recovery script
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -37,9 +41,12 @@ jobs:
       - name: Refresh public metrics and build static pages
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          FORCE_REFRESH: ${{ github.event_name == 'schedule' || inputs.force_refresh || false }}
+          SCHOLAR_SNAPSHOT: ${{ inputs.scholar_snapshot }}
+          FORCE_REFRESH: ${{ inputs.force_refresh || false }}
         run: |
-          if [ "$FORCE_REFRESH" = "true" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            python scripts/update_metrics.py --scheduled
+          elif [ "$FORCE_REFRESH" = "true" ]; then
             python scripts/update_metrics.py --force
           else
             python scripts/update_metrics.py

@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -18,6 +19,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 SCHOLAR = "https://scholar.google.com"
 LIVE_CACHE = "https://klayand.github.io/data/metrics.json"
+SHANGHAI = ZoneInfo("Asia/Shanghai")
 
 
 def timestamp():
@@ -59,9 +61,10 @@ def request(url):
     return payload
 
 
-def scholar_url(profile_id, start=0):
+def scholar_url(profile_id):
+    # Scholar allows the public profile but excludes URLs containing cstart.
     return SCHOLAR + "/citations?" + urllib.parse.urlencode({
-        "user": profile_id, "hl": "en", "pagesize": 100, "cstart": start,
+        "user": profile_id, "hl": "en", "pagesize": 100,
     })
 
 
@@ -104,14 +107,9 @@ def parse_scholar_page(payload, profile_id):
 
 def fetch_scholar(profile_id, fetch=request):
     totals, papers, more = parse_scholar_page(fetch(scholar_url(profile_id)), profile_id)
-    for page in range(1, 20):
-        if not more:
-            return totals, papers
-        next_totals, next_papers, more = parse_scholar_page(fetch(scholar_url(profile_id, page * 100)), profile_id)
-        if totals != next_totals or papers.keys() & next_papers.keys():
-            raise ValueError("Scholar pagination was inconsistent; retaining previous snapshot")
-        papers.update(next_papers)
-    raise ValueError("Scholar pagination did not finish")
+    if more:
+        raise ValueError("Scholar did not show the full profile on its public page")
+    return totals, papers
 
 
 def validate_cache(data, config):
@@ -156,17 +154,56 @@ def needs_refresh(entry, now, force):
     return force or not entry.get("updated_at") or date_value(now) - date_value(entry["updated_at"]) >= timedelta(hours=23)
 
 
+def checked_today(entry, now):
+    if not entry.get("updated_at"):
+        return False
+    return date_value(entry["updated_at"]).astimezone(SHANGHAI).date() == date_value(now).astimezone(SHANGHAI).date()
+
+
+def scholar_snapshot(profile_id, now, fetch=request):
+    totals, papers = fetch_scholar(profile_id, fetch)
+    return {"profile_id": profile_id, "updated_at": now, "totals": totals, "papers": papers}
+
+
+def accept_scholar(old, snapshot, profile_id, now):
+    """Apply the same validation to direct reads and authenticated workflow inputs."""
+    if snapshot["profile_id"] != profile_id:
+        raise ValueError("Scholar profile does not match the homepage")
+    stamp = snapshot["updated_at"]
+    observed = date_value(stamp)
+    if observed > date_value(now) + timedelta(minutes=5):
+        raise ValueError("Scholar timestamp is in the future")
+    if old.get("updated_at") and observed <= date_value(old["updated_at"]):
+        return old
+    papers = snapshot["papers"]
+    previous = old.get("papers", {})
+    active = {uid for uid, paper in previous.items() if paper.get("status") != "missing"}
+    if not papers or len(active.intersection(papers)) < len(active) * 0.7:
+        raise ValueError("Too few previously verified Scholar articles are present")
+    totals = {k: count(snapshot["totals"][k]) for k in ("citations", "h_index", "i10_index")}
+    if totals["citations"] == 0 and old.get("totals", {}).get("citations", 0) > 0:
+        raise ValueError("Scholar unexpectedly returned zero total citations")
+    merged = {key: dict(value, status="missing") for key, value in previous.items()}
+    for key, paper in papers.items():
+        if not key.startswith(profile_id + ":") or not isinstance(paper["title"], str) or not paper["title"].strip():
+            raise ValueError("Invalid Scholar article")
+        merged[key] = {"title": paper["title"], "citations": count(paper["citations"]),
+                       "updated_at": stamp, "status": "ok"}
+    return {"totals": totals, "papers": merged, "updated_at": stamp,
+            "last_attempt_at": stamp, "status": "ok"}
+
+
 def failed(entry, now, error):
     entry.update(last_attempt_at=now, status="cached", error=str(error)[:200])
 
 
-def refresh(config, cache, now, fetch=request, force=False):
+def refresh(config, cache, now, fetch=request, force=False, snapshot=None, scheduled=False):
     data = copy.deepcopy(cache)
     for group, keylist, field in (("github", config["github_repositories"], "stars"),
                                   ("huggingface", config["huggingface_models"], "downloads")):
         for key in keylist:
             entry = data.setdefault(group, {}).setdefault(key, {})
-            if not needs_refresh(entry, now, force):
+            if not needs_refresh(entry, now, force or scheduled):
                 continue
             try:
                 url = "https://api.github.com/repos/" + key if group == "github" else "https://huggingface.co/api/models/" + key
@@ -179,17 +216,13 @@ def refresh(config, cache, now, fetch=request, force=False):
             except (OSError, ValueError, KeyError, TypeError) as error:
                 failed(entry, now, error)
     old = data.setdefault("scholar", {})
-    if needs_refresh(old, now, force):
+    due = not checked_today(old, now) if scheduled else needs_refresh(old, now, False)
+    if snapshot is not None:
+        data["scholar"] = accept_scholar(old, snapshot, config["profile_id"], now)
+    elif force or due:
         try:
-            totals, papers = fetch_scholar(config["profile_id"], fetch)
-            previous_active = sum(p.get("status") != "missing" for p in old.get("papers", {}).values())
-            if previous_active and len(papers) < previous_active * 0.7:
-                raise ValueError("Scholar article list shrank unexpectedly; retaining previous snapshot")
-            merged = {key: dict(value, status="missing") for key, value in old.get("papers", {}).items()}
-            for key, value in papers.items():
-                merged[key] = dict(value, updated_at=now, status="ok")
-            data["scholar"] = {"totals": totals, "papers": merged, "updated_at": now,
-                               "last_attempt_at": now, "status": "ok"}
+            fresh = scholar_snapshot(config["profile_id"], now, fetch)
+            data["scholar"] = accept_scholar(old, fresh, config["profile_id"], now)
         except (OSError, ValueError, KeyError, TypeError) as error:
             failed(old, now, error)
     data["generated_at"] = now
@@ -197,14 +230,14 @@ def refresh(config, cache, now, fetch=request, force=False):
 
 
 def display_date(value):
-    return date_value(value).astimezone(ZoneInfo("Asia/Shanghai")).strftime("%d %b %Y").lstrip("0")
+    return date_value(value).astimezone(SHANGHAI).strftime("%d %b %Y").lstrip("0")
 
 
 def set_date(node, stamp, soup):
     node.clear()
-    time = soup.new_tag("time", datetime=date_value(stamp).astimezone(ZoneInfo("Asia/Shanghai")).date().isoformat())
-    time.string = display_date(stamp)
-    node.append(time)
+    tag = soup.new_tag("time", datetime=date_value(stamp).astimezone(SHANGHAI).date().isoformat())
+    tag.string = display_date(stamp)
+    node.append(tag)
 
 
 def resolve_paper(key, title, config, papers):
@@ -287,25 +320,45 @@ def build(config, data, output):
     (output / "index.html").write_text(render_html((ROOT / "index.html").read_text(), config, data))
 
 
+def published_cache(config, fetch=request):
+    # An old CDN response can undo a recent recovery on the next deployment.
+    for attempt in range(3):
+        try:
+            live = validate_cache(json.loads(fetch(f"{LIVE_CACHE}?check={time.time_ns()}")), config)
+            if not live.get("scholar", {}).get("updated_at") or not live["scholar"].get("papers"):
+                raise ValueError("Published Scholar snapshot is incomplete")
+            return live
+        except (OSError, ValueError, KeyError, TypeError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Render the checked-in snapshot without network requests")
     parser.add_argument("--force", action="store_true", help="Refresh even if the last success was less than 23 hours ago")
+    parser.add_argument("--scheduled", action="store_true", help="Skip Scholar if already verified today in Shanghai")
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
     args = parser.parse_args()
     config = json.loads((ROOT / "data/metrics-config.json").read_text())
     data = validate_cache(json.loads((ROOT / "data/metrics.json").read_text()), config)
     if not args.offline:
         try:
-            live = validate_cache(json.loads(request(LIVE_CACHE)), config)
+            live = published_cache(config)
             data = combine_cache(data, live)
         except (OSError, ValueError, KeyError, TypeError) as error:
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                raise RuntimeError("Cannot verify the latest live data. Keeping the current deployment.") from error
             print(f"Published cache unavailable; using checked-in snapshot: {error}")
-        data = refresh(config, data, timestamp(), force=args.force)
+        raw = os.environ.get("SCHOLAR_SNAPSHOT")
+        data = refresh(config, data, timestamp(), force=args.force, scheduled=args.scheduled,
+                       snapshot=json.loads(raw) if raw else None)
     build(config, data, args.output)
     available = sum(resolve_paper(key, info["title"], config, data["scholar"]["papers"])[1] is not None
                     for key, info in config["papers"].items())
-    lines = [f"Paper citation counts: {available}/{len(config['papers'])}",
+    lines = [f"Scholar status: {data['scholar']['status']} ({data['scholar']['totals']['citations']} citations)",
+             f"Paper citation counts: {available}/{len(config['papers'])}",
              f"Scholar last success: {data['scholar']['updated_at']}"]
     for group in ("github", "huggingface"):
         for key, entry in data[group].items():
