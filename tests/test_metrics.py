@@ -41,16 +41,14 @@ class ParsingTests(unittest.TestCase):
             with self.subTest(payload=payload[:60]), self.assertRaises(ValueError):
                 metrics.parse_scholar_page(payload, CONFIG['profile_id'])
 
-    def test_pagination_is_complete_and_repeated_pages_fail(self):
+    def test_only_use_public_profile_and_reject_partial_lists(self):
         calls = []
         def fetch(url):
             calls.append(url)
-            return profile([('a','First','1')], more=True) if len(calls)==1 else profile([('b','Second','2')])
-        _, papers = metrics.fetch_scholar(CONFIG['profile_id'], fetch)
-        self.assertEqual(len(papers),2)
-        self.assertIn('cstart=100',calls[1])
-        with self.assertRaises(ValueError):
-            metrics.fetch_scholar(CONFIG['profile_id'], lambda url: profile([('a','Repeated','1')], more=True))
+            return profile([('a','First','1')], more=True)
+        with self.assertRaisesRegex(ValueError,'full profile'):
+            metrics.fetch_scholar(CONFIG['profile_id'], fetch)
+        self.assertEqual(calls, ['https://scholar.google.com/citations?user=u6TjscAAAAAJ&hl=en&pagesize=100'])
 
     def test_stable_id_survives_renamed_paper(self):
         uid, paper = metrics.resolve_paper('qwen-flash', 'A different title', CONFIG, SEED['scholar']['papers'])

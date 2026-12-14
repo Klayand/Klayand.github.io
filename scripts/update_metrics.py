@@ -59,9 +59,10 @@ def request(url):
     return payload
 
 
-def scholar_url(profile_id, start=0):
+def scholar_url(profile_id):
+    # Scholar allows the public profile but excludes URLs containing cstart.
     return SCHOLAR + "/citations?" + urllib.parse.urlencode({
-        "user": profile_id, "hl": "en", "pagesize": 100, "cstart": start,
+        "user": profile_id, "hl": "en", "pagesize": 100,
     })
 
 
@@ -104,14 +105,9 @@ def parse_scholar_page(payload, profile_id):
 
 def fetch_scholar(profile_id, fetch=request):
     totals, papers, more = parse_scholar_page(fetch(scholar_url(profile_id)), profile_id)
-    for page in range(1, 20):
-        if not more:
-            return totals, papers
-        next_totals, next_papers, more = parse_scholar_page(fetch(scholar_url(profile_id, page * 100)), profile_id)
-        if totals != next_totals or papers.keys() & next_papers.keys():
-            raise ValueError("Scholar pagination was inconsistent; retaining previous snapshot")
-        papers.update(next_papers)
-    raise ValueError("Scholar pagination did not finish")
+    if more:
+        raise ValueError("Scholar did not show the full profile on its public page")
+    return totals, papers
 
 
 def validate_cache(data, config):
