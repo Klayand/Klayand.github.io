@@ -197,7 +197,8 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
 - New entries: [Qwen-Image-PE](https://arxiv.org/abs/2610.33472),
   [Golden Anchor](https://arxiv.org/abs/2610.13217), and
   [Qwen-Image-Layered 1.5](https://aclanthology.org/2026.emnlp-main.2409/).
-  Layered 1.5 is an EMNLP 2026 paper; PE and Golden Anchor are preprints.
+  Golden Anchor was accepted at ICLR 2027. Layered 1.5 appeared at EMNLP 2026,
+  and PE is a preprint.
 - [PISA](https://arxiv.org/abs/2602.01077): v4 states acceptance at NeurIPS 2026.
 - [D2C](https://arxiv.org/abs/2507.05914): uses the CVPR 2026 camera-ready title
   and author list. The method selects training examples and augments their
