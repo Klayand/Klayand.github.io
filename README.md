@@ -226,8 +226,14 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
   The announcement includes the 500-edit portrait demo, transparent backgrounds,
   and support for up to 10 reference images. See the [QwenCloud model page](https://www.qwencloud.com/models/qwen-image-3.5)
   and [API reference](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference).
-  The card links to the three LMArena rankings from 29 December 2026.
-  The daily metrics job preserves this snapshot and its date.
+
+The four Qwen Image cards show dated overall ranks. [LMArena](https://arena.ai/company/leaderboard-changelog)
+ranks are from 29 December 2026. Its entries for 2.0 and 3.0 are the Pro
+variants, with 3.0 Pro listed only for text-to-image. The 2.0 Pro entry
+uses the 22 June checkpoint. [Artificial Analysis image editing](https://artificialanalysis.ai/image/leaderboard/editing)
+and [text-to-image](https://artificialanalysis.ai/image/leaderboard/text-to-image)
+ranks use the standard models on the overall boards as checked on 30 December 2026.
+The daily metrics job preserves these snapshots.
 
 Citation figures now refresh automatically through the daily workflow. This
 verification section records the 13 December snapshot; current values

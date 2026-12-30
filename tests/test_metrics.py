@@ -207,9 +207,17 @@ class RenderingTests(unittest.TestCase):
         html = (ROOT / 'index.html').read_text()
         source = BeautifulSoup(html, 'html.parser')
         rendered = BeautifulSoup(metrics.render_html(html, CONFIG, SEED), 'html.parser')
-        selector = '#qwen-image-35 .arena-ranks'
-        self.assertEqual(len(rendered.select(selector + ' a')), 3)
-        self.assertEqual(rendered.select_one(selector), source.select_one(selector))
+        for version, lm_count in [('35', 3), ('30', 1), ('21', 2), ('20', 2)]:
+            with self.subTest(version=version):
+                selector = f'#qwen-image-{version} .arena-ranks'
+                groups = rendered.select(selector)
+                self.assertEqual(groups, source.select(selector))
+                self.assertEqual(len(groups), 2)
+                lm, aa = groups
+                self.assertEqual(len(lm.select('a[href^="https://arena.ai/"]')), lm_count)
+                self.assertEqual(len(aa.select('a[href^="https://artificialanalysis.ai/"]')), 2)
+                self.assertEqual('Pro' in lm.p.get_text(), version in ('20', '30'))
+                self.assertNotIn('Pro', aa.p.get_text())
 
     def test_failed_refresh_is_marked_without_falsely_advancing_dates(self):
         def fail(url):raise OSError('temporarily unavailable')
