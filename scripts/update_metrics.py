@@ -303,7 +303,7 @@ def render_html(html, config, data):
         node["aria-label"] = "Project metrics; each link includes its source and update date"
     project_note = soup.select_one(".project-metrics-note")
     set_date(project_note, data["generated_at"], soup)
-    project_note.insert(0, "Updated daily · Last checked: ")
+    project_note.insert(0, "Stars and downloads update daily · Last checked: ")
     project_note.append(" · Hugging Face downloads: last month")
     if any(entry.get("status") == "cached" for group in ("github", "huggingface") for entry in data[group].values()):
         project_note.append(" · Some figures are from earlier updates.")

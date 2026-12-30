@@ -133,6 +133,16 @@ h1 { color: var(--ink); font: 400 84px/1 "Newsreader", Georgia, serif; margin-bo
 .project-stat svg { flex-shrink: 0; color: var(--accent); }
 .project-stat strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .project-stat:hover { border-color: #aabfab; color: var(--accent); }
+.arena-ranks { container-type: inline-size; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 3px 8px; margin-bottom: 8px; font-size: 11px; line-height: 1.4; }
+.arena-ranks p { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+.arena-ranks p::before { content: ""; order: 1; flex: 1; border-top: 1px solid var(--line); }
+.arena-ranks time { order: 2; font-size: 10px; color: var(--muted); font-weight: 400; }
+.arena-ranks a { display: flex; align-items: center; gap: 4px; min-height: 26px; text-wrap: balance; }
+.arena-ranks strong { font-size: 15px; font-weight: 600; color: var(--accent); }
+.arena-ranks a:hover { text-decoration: underline; text-underline-offset: 2px; }
+@container (max-width: 344px) {
+  .arena-ranks a { flex-direction: column; gap: 0; text-align: center; }
+}
 .project-links { display: flex; flex-wrap: wrap; gap: 0 15px; margin-top: auto; }
 .project-links a { font-size: 11px; font-weight: 500; color: var(--accent); padding: 4px 0; min-height: 30px; text-decoration: underline; text-decoration-color: #c8d8cb; }
 .project-links a:hover { text-decoration-color: currentColor; }

@@ -203,6 +203,14 @@ class RenderingTests(unittest.TestCase):
         rerendered=BeautifulSoup(metrics.render_html(str(rendered),CONFIG,SEED),'html.parser')
         self.assertEqual(len(rerendered.select('.paper-citation')),len(CONFIG['papers']))
 
+    def test_daily_refresh_preserves_arena_snapshot(self):
+        html = (ROOT / 'index.html').read_text()
+        source = BeautifulSoup(html, 'html.parser')
+        rendered = BeautifulSoup(metrics.render_html(html, CONFIG, SEED), 'html.parser')
+        selector = '#qwen-image-35 .arena-ranks'
+        self.assertEqual(len(rendered.select(selector + ' a')), 3)
+        self.assertEqual(rendered.select_one(selector), source.select_one(selector))
+
     def test_failed_refresh_is_marked_without_falsely_advancing_dates(self):
         def fail(url):raise OSError('temporarily unavailable')
         data=metrics.refresh(CONFIG,SEED,NOW,fetch=fail,force=True)
