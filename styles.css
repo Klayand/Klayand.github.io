@@ -122,14 +122,12 @@ h1 { color: var(--ink); font: 400 84px/1 "Newsreader", Georgia, serif; margin-bo
 .project-version { font: 400 42px/1 "Newsreader", Georgia, serif; color: var(--ink); }
 .project-version--name { font-size: 36px; }
 .project-cover-label { color: var(--muted); font-size: 10px; text-align: right; align-self: end; }
-.project-cover--continuing { border-style: dashed; background: #f1f3ef; }
 .project-cover--acceleration { background: #f5eef0; }
 .project-cover--acceleration .project-version { color: var(--rose); }
 .project-meta { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
 .project-heading h3 { font-size: 17px; margin-bottom: 8px; }
 .project-copy { flex: 1; display: flex; flex-direction: column; }
 .project-copy > p { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 12px; }
-.project-copy .project-availability { font-size: 10px; }
 .project-stats { display: flex; flex-wrap: wrap; gap: 7px 8px; margin-bottom: 12px; }
 .project-stat { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px; background: var(--soft); color: var(--muted); font-size: 10px; line-height: 1.4; white-space: nowrap; }
 .project-stat svg { flex-shrink: 0; color: var(--accent); }

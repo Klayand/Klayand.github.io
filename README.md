@@ -222,8 +222,10 @@ DA-DMD was separately verified against its arXiv abstract and PDF on
   Zikai Zhou as equal contributors; the homepage preview uses that same page.
 - [Qwen-Image-Bench](https://github.com/QwenLM/Qwen-Image-Bench): official
   evaluation repository and judge-model reference.
-- Qwen Image 3.1 is included at the author's request. Version-specific official
-  release links could not yet be verified; do not infer links or release specs.
+- [Qwen Image 3.5](https://qwen.ai/blog?id=qwen-image-3.5) was released on 30 December 2026.
+  The announcement includes the 500-edit portrait demo, transparent backgrounds,
+  and support for up to 10 reference images. See the [QwenCloud model page](https://www.qwencloud.com/models/qwen-image-3.5)
+  and [API reference](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference).
 
 Citation figures now refresh automatically through the daily workflow. This
 verification section records the 13 December snapshot; current values
@@ -242,17 +244,16 @@ matches **Downloads last month** on the corresponding model page.
 | Qwen Image 3.0 / 2.0 | [8,533 series stars](https://github.com/QwenLM/Qwen-Image/stargazers) | No version-specific official Qwen model entry found |
 | Qwen-Image-Bench | [169](https://github.com/QwenLM/Qwen-Image-Bench/stargazers) | [17,229](https://huggingface.co/Qwen/Qwen-Image-Bench) |
 
-The series count belongs to the shared `QwenLM/Qwen-Image` repository, not to
-either model version independently. Bench downloads refer to its judge model.
-Unavailable metrics are omitted, not displayed as zero. Qwen Image 3.1 and
-Flash/Turbo remain without metrics because no version-specific public repository
-or model entry has been verified. The labels link to their sources, work without
+The Qwen Image 3.5, 3.0, and 2.0 cards share the `QwenLM/Qwen-Image`
+repository count, labeled "series stars". Bench downloads refer to its judge model.
+The site omits unverified metrics, including version-specific downloads for
+Qwen Image 3.5. The labels link to their sources, work without
 JavaScript, and make no third-party API requests at page load. Update
 the fallback snapshot when adding a source or recovering from an upstream failure. The build updates
 labels, accessible descriptions, and successful-fetch dates automatically.
 The table above records the dated snapshot, not a live counter.
 
-Validated the seven metric links, exact values, shared-repository labels,
+Validated the original seven metric links, exact values, shared-repository labels,
 Contributor credit, and absence of unverified download counts with Playwright
 in Chrome. Layout checks at 1440, 768, 390, and 320px found no horizontal
 overflow or missing images; `git diff --check` also passed.
@@ -265,21 +266,18 @@ or generated, and their original artwork is preserved.
 
 | Cover | Official source | Original image |
 | --- | --- | --- |
+| `qwen-35-blog.webp` | [Qwen Image 3.5 Blog](https://qwen.ai/blog?id=qwen-image-3.5) | [English release cover](https://img.alicdn.com/imgextra/i1/O1CN01MG8ZeZHseCJ29R4a_!!6000000000154-2-tps-1060-636.png), 1060 × 636, lossless WebP |
 | `qwen-svg-banner.webp` | [Qwen-SVG Blog](https://qwen.ai/blog?id=qwen-svg) | Static midpoint frame of the official English `Qwen-SVG-Banner-Loop_EN.webp` in the [Qwen-SVG README](https://github.com/QwenLM/Qwen-SVG#readme), resized to 1200 × 675 without cropping |
 | `qwen-21-blog.webp` | [Qwen Image 2.1 Blog](https://qwen.ai/blog?id=qwen-image-2.1), also [published by Alibaba Cloud](https://www.alibabacloud.com/blog/qwen-image-2-1-compact-efficient-and-unified-image-creation_603586) | [Release banner](https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image2.1/banner_en.png) |
 | `qwen-30-blog.webp` | [Qwen Image 3.0 Blog](https://qwen.ai/blog?id=qwen-image-3.0), also [published by Alibaba Cloud](https://www.alibabacloud.com/blog/qwen-image-3-0-rich-content-authentic-details-deep-knowledge_603385) | [Release banner](https://yqintl.alicdn.com/a1f75ad93428d26aab1b1eecb1f328c26191a05b.png) |
 | `qwen-20-blog.webp` | [Qwen Image 2.0 Blog](https://qwen.ai/blog?id=qwen-image-2.0), also [published by Alibaba Cloud](https://www.alibabacloud.com/blog/qwen-image-2-0-professional-infographics-exquisite-photorealism_602880) | [Release banner](https://yqintl.alicdn.com/2893b60c7304fe38b7082af8f9b89b1ac9d14447.png) |
 | `qwen-bench-blog.webp` | [Qwen-Image-Bench Blog](https://www.alibabacloud.com/blog/qwen-image-bench-beyond-basic-generation-%E2%80%94-evaluating-t2i-models-in-complex-scenarios_603335) | [Blog share cover (og:image)](https://yqintl.alicdn.com/ac13008efe163afffa1115967d7b85ad91d16846.jpeg) |
 
-Qwen Image 3.1 and Flash/Turbo retain HTML brand covers because corresponding
-official Blog covers have not been verified. These are homepage presentations,
-not official release artwork. The Qwen mark is from the
+Flash/Turbo uses an HTML brand cover because its official blog cover could
+not be verified. The Qwen mark is from the
 [official Qwen site](https://qwen.ai/home), downloaded from its
 [brand asset](https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png)
 and stored unchanged as `images/projects/qwen.png`.
-
-Qwen Image 3.1 is marked as continuing work, not a verified public release.
-Do not infer release availability from its inclusion in the project gallery.
 
 ## Automatic Refresh and Deployment
 
